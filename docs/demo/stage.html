@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #e9c46a; --ink: #f6efe3; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #14090b; }
+  body { font-family: "Source Serif 4", Georgia, serif; color: var(--ink); }
+  /* slow drifting glow behind everything */
+  .bg { position: absolute; inset: -20%; background:
+      radial-gradient(40% 30% at 30% 25%, rgba(155, 44, 44, .55), transparent 70%),
+      radial-gradient(45% 35% at 75% 70%, rgba(110, 30, 70, .5), transparent 70%),
+      radial-gradient(30% 25% at 60% 15%, rgba(233, 196, 106, .18), transparent 70%);
+    animation: drift 18s ease-in-out infinite alternate; filter: blur(10px); }
+  @keyframes drift { to { transform: translate(-6%, 4%) rotate(4deg) scale(1.08); } }
+  .crown-bg { position: absolute; left: 50%; top: 52%; width: 1500px; height: 1500px; margin: -750px; opacity: .05;
+    animation: spin 90s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .dust { position: absolute; inset: 0; }
+  .dust i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0;
+    box-shadow: 0 0 12px 3px rgba(233, 196, 106, .6); animation: rise linear infinite; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-900px); opacity: 0; } }
+
+  .head { position: absolute; top: 70px; left: 0; right: 0; text-align: center; }
+  .brand { font-family: "IM Fell English", serif; font-size: 64px; letter-spacing: .01em; color: var(--ink); display: inline-flex; gap: 22px; align-items: center; }
+  .brand svg { width: 64px; height: 64px; }
+  .caption { position: relative; height: 120px; margin-top: 26px; }
+  .caption span { position: absolute; inset: 0; font-family: "IM Fell English", serif; font-size: 58px; line-height: 1.05;
+    color: var(--gold); opacity: 0; transform: translateY(24px); filter: blur(6px); transition: all .7s cubic-bezier(.2, .8, .2, 1); }
+  .caption span.on { opacity: 1; transform: none; filter: none; }
+  .caption span.off { opacity: 0; transform: translateY(-24px); filter: blur(6px); }
+  .sub { font-size: 30px; color: rgba(246, 239, 227, .7); letter-spacing: .04em; text-transform: uppercase; height: 40px; transition: opacity .5s; }
+
+  /* the phone */
+  .phone { position: absolute; left: 50%; top: 380px; width: 390px; height: 844px; margin-left: -195px; transform-origin: top center;
+    transform: translateY(2400px) scale(1.72); border-radius: 54px; background: #0b0b0d; padding: 0;
+    box-shadow: 0 0 0 10px #1b1b1f, 0 0 0 12px #3a3a40, 0 60px 120px rgba(0, 0, 0, .7), 0 0 160px rgba(233, 196, 106, .12);
+    transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); }
+  .phone.up { transform: translateY(0) scale(1.72); }
+  .phone iframe { width: 390px; height: 844px; border: 0; border-radius: 46px; display: block; background: #f1ece2; }
+  .island { position: absolute; top: 10px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: #000; border-radius: 20px; z-index: 2; }
+
+  /* finger tap ripple, drawn over the phone */
+  .tap { position: absolute; width: 90px; height: 90px; margin: -45px; border-radius: 50%; background: rgba(255, 255, 255, .45);
+    border: 3px solid rgba(255, 255, 255, .8); pointer-events: none; opacity: 0; z-index: 5; }
+  .tap.go { animation: tap .6s ease-out; }
+  @keyframes tap { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.4); } }
+
+  /* opening and closing title cards */
+  .title { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; z-index: 10; transition: opacity 1s; }
+  .title.hide { opacity: 0; pointer-events: none; }
+  .title h1 { font-family: "IM Fell English", serif; font-weight: 400; font-size: 120px; line-height: 1; margin: 0; }
+  .title p { font-size: 40px; color: var(--gold); margin: 28px 0 0; letter-spacing: .02em; }
+  .title .k { opacity: 0; transform: translateY(30px); animation: in 1.2s cubic-bezier(.2, .8, .2, 1) forwards; }
+  .title .k:nth-child(2) { animation-delay: .35s; } .title .k:nth-child(3) { animation-delay: .7s; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  .title svg { width: 150px; height: 150px; margin-bottom: 30px; filter: drop-shadow(0 0 40px rgba(233, 196, 106, .5)); }
+  .stats { display: flex; gap: 60px; justify-content: center; margin-top: 50px; }
+  .stats b { display: block; font-family: "IM Fell English", serif; font-weight: 400; font-size: 84px; color: var(--ink); }
+  .stats span { font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: rgba(246, 239, 227, .65); }
+  .url { font-size: 44px; margin-top: 60px; color: var(--ink); border: 2px solid rgba(233, 196, 106, .6); border-radius: 999px; padding: 18px 44px; display: inline-block; }
+</style></head>
+<body>
+<div class="bg"></div>
+<svg class="crown-bg" viewBox="0 0 64 64"><path d="M14 44 L12 22 L23 31 L32 16 L41 31 L52 22 L50 44 Z" fill="#e9c46a"/><rect x="14" y="46" width="36" height="5" rx="2" fill="#e9c46a"/></svg>
+<div class="dust" id="dust"></div>
+
+<div class="head" id="head" style="opacity:0;transition:opacity .8s">
+  <div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8a2432"/><path d="M14 44 L12 22 L23 31 L32 16 L41 31 L52 22 L50 44 Z" fill="#f1d58a"/><rect x="14" y="46" width="36" height="5" rx="2" fill="#f1d58a"/></svg>Crown &amp; Succession</div>
+  <div class="caption" id="cap"></div>
+  <div class="sub" id="sub"></div>
+</div>
+
+<div class="phone" id="phone"><div class="island"></div><iframe id="app" src="about:blank"></iframe></div>
+<div class="tap" id="tap"></div>
+
+<div class="title" id="intro">
+  <div>
+    <div class="k"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8a2432"/><path d="M14 44 L12 22 L23 31 L32 16 L41 31 L52 22 L50 44 Z" fill="#f1d58a"/><rect x="14" y="46" width="36" height="5" rx="2" fill="#f1d58a"/><circle cx="12" cy="21" r="3" fill="#f1d58a"/><circle cx="32" cy="15" r="3" fill="#f1d58a"/><circle cx="52" cy="21" r="3" fill="#f1d58a"/></svg></div>
+    <h1 class="k">Crown &amp;<br>Succession</h1>
+    <p class="k">Every ruler. One story.</p>
+  </div>
+</div>
+<div class="title hide" id="outro">
+  <div>
+    <h1 style="font-size:96px">5,000 years<br>of thrones</h1>
+    <div class="stats"><div><b>49</b><span>realms</span></div><div><b>2,600+</b><span>rulers</span></div><div><b>1</b><span>story</span></div></div>
+    <div class="url">joudrie.github.io/reign</div>
+  </div>
+</div>
+<script>
+  // gold dust
+  const d = document.getElementById("dust");
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%"; s.style.top = 60 + Math.random() * 60 + "%";
+    s.style.animationDuration = 8 + Math.random() * 10 + "s"; s.style.animationDelay = -Math.random() * 18 + "s";
+    const z = .5 + Math.random(); s.style.width = s.style.height = 3 * z + "px";
+    d.appendChild(s);
+  }
+  let capN = 0;
+  window.caption = (text, sub = "") => {
+    const c = document.getElementById("cap");
+    c.querySelectorAll("span.on").forEach(e => { e.classList.remove("on"); e.classList.add("off"); setTimeout(() => e.remove(), 800); });
+    const s = document.createElement("span"); s.textContent = text; c.appendChild(s);
+    requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
+    const sb = document.getElementById("sub"); sb.style.opacity = 0; setTimeout(() => { sb.textContent = sub; sb.style.opacity = 1; }, 350);
+  };
+  // a tap ring at app coordinates (390x844 space)
+  window.tapAt = (x, y) => {
+    const ph = document.getElementById("phone").getBoundingClientRect(), k = ph.width / 390, t = document.getElementById("tap");
+    t.style.left = ph.left + x * k + "px"; t.style.top = ph.top + y * k + "px";
+    t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+  };
+</script>
+</body></html>
